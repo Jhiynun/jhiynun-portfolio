@@ -2,6 +2,7 @@
 {
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isVid = (f) => /\.(mp4|webm|mov)$/i.test(f || "");
   const img = (f) => "images/" + String(f).split("/").map(encodeURIComponent).join("/");
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -26,8 +27,8 @@
     $("#top").innerHTML = `<a href="index.html">${esc(SITE.name)}</a>
       <nav aria-label="Main">
         <a href="index.html#work"${active === "work" ? ' aria-current="page"' : ""}>Work</a>
-        ${archive.length ? `<a href="index.html#archive">Archive</a>` : ""}
         ${exhibits.length ? `<a href="index.html#exhibitions">Exhibitions</a>` : ""}
+        ${archive.length ? `<a href="archive.html"${active === "archive" ? ' aria-current="page"' : ""}>Archive</a>` : ""}
         <a href="index.html#about">About</a>
       </nav>`;
   }
@@ -64,10 +65,10 @@
     bindCopy($("#side"));
 
     $("#feed").innerHTML = majors.map((p) => {
-      const pics = [p.cover, ...(p.photos || []).map((w) => w.file).filter((f) => f !== p.cover)].filter(Boolean);
+      const pics = [p.cover, ...(p.photos || []).map((w) => w.file).filter((f) => f !== p.cover)].filter((f) => f && !isVid(f));
       const extra = pics.slice(1, 3);
       const media = pics.length
-        ? `<div class="media${extra.length < 2 ? " one" : ""}"><a class="main" href="${linkTo(p)}"><img src="${img(pics[0])}" alt="${esc(p.title)}" loading="lazy"></a>
+        ? `<div class="media${extra.length < 2 ? " one" : ""}"><a class="main" href="${linkTo(p)}"><img src="${img(pics[0])}" alt="${esc(p.title)}" loading="lazy"${p.coverFit === "whole" ? ' class="fit"' : ""} onload="if(this.naturalHeight>this.naturalWidth*1.2)this.classList.add('tall')"></a>
           ${extra.length === 2 ? `<div class="stack">${extra.map((f) => `<a href="${linkTo(p)}" tabindex="-1"><img src="${img(f)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}</div>`
         : `<a class="blank" href="${linkTo(p)}">Images coming soon</a>`;
       const t = (p.intro || [])[0] || "";
@@ -76,17 +77,6 @@
         ${media}
         <p>${esc(t)} <a href="${linkTo(p)}">View project →</a></p></article>`;
     }).join("");
-
-    const arch = $("#archive");
-    arch.hidden = !archive.length;
-    arch.innerHTML = `<h2>Archive</h2><table class="arch"><tbody>${archive.map((p) => `<tr data-pv="${p.cover ? img(p.cover) : ""}">
-      <td>${esc(yr(p.date))}</td><td><a href="${linkTo(p)}">${esc(p.title)}</a></td><td>${esc(p.category)}</td></tr>`).join("")}</tbody></table>
-      <img class="pv" alt="" hidden>`;
-    const pv = $(".pv", arch);
-    arch.querySelectorAll("tr").forEach((tr) => {
-      tr.addEventListener("mousemove", (e) => { if (!tr.dataset.pv) return; pv.hidden = false; if (pv.getAttribute("src") !== tr.dataset.pv) pv.src = tr.dataset.pv; pv.style.left = e.clientX + 18 + "px"; pv.style.top = e.clientY - 60 + "px"; pv.style.opacity = 1; });
-      tr.addEventListener("mouseleave", () => (pv.style.opacity = 0));
-    });
 
     const ex = $("#exhibitions");
     if (ex) {
@@ -104,6 +94,25 @@
     footer();
   }
 
+  /* ---------- archive page ---------- */
+  function archivePage() {
+    topbar("archive");
+    const arch = $("#archive");
+    arch.hidden = !archive.length;
+    arch.innerHTML = `<h1 class="p-title">Archive</h1><p class="p-kind">Smaller projects, studies and earlier work.</p><table class="arch"><tbody>${archive.map((p) => `<tr data-pv="${p.cover ? img(p.cover) : ""}">
+      <td>${esc(yr(p.date))}</td><td><a href="${linkTo(p)}">${esc(p.title)}</a></td><td>${esc(p.category)}</td></tr>`).join("")}</tbody></table>
+      <img class="pv" alt="" hidden>`;
+    const pv = $(".pv", arch);
+    arch.querySelectorAll("tr").forEach((tr) => {
+      tr.addEventListener("mousemove", (e) => { if (!tr.dataset.pv) return; pv.hidden = false; if (pv.getAttribute("src") !== tr.dataset.pv) pv.src = tr.dataset.pv; pv.style.left = e.clientX + 18 + "px"; pv.style.top = e.clientY - 60 + "px"; pv.style.opacity = 1; });
+      tr.addEventListener("mouseleave", () => (pv.style.opacity = 0));
+    });
+
+    $("#side").innerHTML = `<p class="me">${esc(SITE.name)} ${esc(SITE.hello || "")}</p><p>${contactLines()}</p>`;
+    bindCopy($("#side"));
+    footer();
+  }
+
   /* ---------- project ---------- */
   let photos = [], cur = 0, lastFocus = null;
   function project() {
@@ -114,23 +123,25 @@
       const p = all[i]; if (!p) return;
       const prev = all[i - 1], next = all[i + 1];
       document.title = p.title + " · " + SITE.name;
-      photos = p.photos || [];
+      const items = p.photos || [];
+      const proc = p.process || [];
+      photos = items.filter((w) => !isVid(w.file)).concat(proc);
       const meta = [["Date", mon(p.date)], ["Role", p.role], ["Context", p.context]].filter((m) => m[1]);
       $("#main").innerHTML = `<h1 class="p-title">${esc(p.title)}</h1><p class="p-kind">(${esc(p.category)})</p>
         <div class="p-text">${(p.intro || []).map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-        ${p.book && (p.book.pages || []).length ? `<section class="book" aria-label="${esc(p.book.label || "Read the book")}">
-          <div class="book-bar"><b>${esc(p.book.label || "Read the book")}</b><span class="book-n" aria-live="polite"></span>
-            <span class="book-ctl"><button type="button" class="book-prev" aria-label="Previous page">←</button><button type="button" class="book-next" aria-label="Next page">→</button><button type="button" class="book-full">Full screen</button></span></div>
-          <div class="book-stage"><div class="book-spread"></div></div>
-          <p class="book-hint">Click the right page to turn, or use the arrow keys.</p></section>` : ""}
-        <div class="gal">${photos.map((w, k) => `<button type="button" class="${w.whole || photos.length === 1 ? "w" : ""}" data-k="${k}">
-          <img src="${img(w.file)}" alt="${esc(w.title)}" loading="lazy">${w.title ? `<span class="cap">${esc(w.title)}${w.details ? " · " + esc(w.details) : ""}</span>` : ""}</button>`).join("")}</div>`;
+        ${viewerHTML(p.deck, "Watch the presentation", "deck")}${viewerHTML(p.book, "Read the book", "")}
+        <div class="gal">${items.map((w) => {
+          const cap = w.title ? `<span class="cap">${esc(w.title)}${w.details ? " · " + esc(w.details) : ""}</span>` : "";
+          const cls = w.whole || items.length === 1 ? "w" : "";
+          if (isVid(w.file)) return `<div class="vid ${cls}"><video src="${img(w.file)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(w.title || "Video")}"></video>${cap}</div>`;
+          return `<button type="button" class="${cls}" data-k="${photos.indexOf(w)}"><img src="${img(w.file)}" alt="${esc(w.title)}" loading="lazy">${cap}</button>`;
+        }).join("")}${proc.length ? `<h2 class="gal-h">Process</h2>` + proc.map((w) => `<button type="button" class="${w.whole ? "w" : ""}" data-k="${photos.indexOf(w)}"><img src="${img(w.file)}" alt="${esc(w.title)}" loading="lazy">${w.title ? `<span class="cap">${esc(w.title)}${w.details ? " · " + esc(w.details) : ""}</span>` : ""}</button>`).join("") : ""}</div>`;
       $("#side").innerHTML = `<dl class="meta">${meta.map((m) => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
         ${(p.links || []).length ? `<ul class="links">${p.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join("")}</ul>` : ""}
         <div class="nav2">${prev ? `<a href="${linkTo(prev)}">← ${esc(prev.title)}</a>` : ""}${next ? `<a href="${linkTo(next)}">${esc(next.title)} →</a>` : ""}
-        <a href="index.html#${p.section === "exhibition" ? "exhibitions" : p.major === false ? "archive" : "p-" + esc(p.id)}">All work</a></div>`;
+        ${p.section !== "exhibition" && p.major === false ? `<a href="archive.html">Archive</a>` : `<a href="index.html#${p.section === "exhibition" ? "exhibitions" : "p-" + esc(p.id)}">All work</a>`}</div>`;
       document.querySelectorAll(".gal button").forEach((b) => b.addEventListener("click", () => openLB(+b.dataset.k)));
-      if (p.book && (p.book.pages || []).length) book($(".book"), p.book);
+      document.querySelectorAll(".book").forEach((el) => book(el, el.classList.contains("deck") ? p.deck : p.book, el.classList.contains("deck")));
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", () => { closeLB(); render(); });
@@ -147,14 +158,38 @@
     });
   }
   /* ---------- flip book ---------- */
-  let bookKeys = null;
-  function book(root, data) {
+  function viewerHTML(d, label, kind) {
+    if (!d || !(d.pages || []).length) return "";
+    label = d.label || label;
+    return `<section class="book${kind ? " " + kind : ""}" aria-label="${esc(label)}">
+          <div class="book-bar"><b>${esc(label)}</b><span class="book-n" aria-live="polite"></span>
+            <span class="book-ctl"><button type="button" class="book-prev" aria-label="Previous">←</button><button type="button" class="book-next" aria-label="Next">→</button><button type="button" class="book-full">Full screen</button></span></div>
+          <div class="book-stage"><div class="book-spread"></div></div>
+          <p class="book-hint">${kind === "deck" ? "Click the slide or use the arrow keys." : "Click the right page to turn, or use the arrow keys."}</p></section>`;
+  }
+  const bookKeys = [];
+  document.addEventListener("keydown", (e) => {
+    if (!$("#lb") || !$("#lb").hidden) return;
+    if (!["ArrowRight", "ArrowLeft", "Escape"].includes(e.key)) return;
+    const live = bookKeys.filter((b) => document.body.contains(b.root));
+    let v = live.find((b) => b.root.classList.contains("full"));
+    if (!v) {
+      let best = Infinity;
+      live.forEach((b) => { const r = b.root.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const d = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2); if (d < best) { best = d; v = b; } });
+    }
+    if (!v) return;
+    if (e.key === "ArrowRight") v.turn(1);
+    if (e.key === "ArrowLeft") v.turn(-1);
+    if (e.key === "Escape" && v.root.classList.contains("full")) v.full.click();
+  });
+  function book(root, data, slides) {
     const pages = data.pages, ratio = data.ratio || 0.7;
     const spreadEl = $(".book-spread", root), stage = $(".book-stage", root);
-    const single = () => window.matchMedia("(max-width:700px)").matches;
+    const single = () => slides || window.matchMedia("(max-width:700px)").matches;
     // spreads: cover alone on the right, then pairs, last page alone on the left
-    const spreads = [[null, 0]];
-    for (let i = 1; i < pages.length; i += 2) spreads.push([i, i + 1 < pages.length ? i + 1 : null]);
+    const spreads = [];
+    if (data.pairs) { for (let i = 0; i < pages.length; i += 2) spreads.push([i, i + 1 < pages.length ? i + 1 : null]); }
+    else { spreads.push([null, 0]); for (let i = 1; i < pages.length; i += 2) spreads.push([i, i + 1 < pages.length ? i + 1 : null]); }
     let s = 0, pg = 0, busy = false;
     const pic = (i) => (i === null || i === undefined ? "" : `<img src="${img(pages[i])}" alt="Page ${i + 1}" draggable="false">`);
     const preload = (i) => { if (pages[i]) { const im = new Image(); im.src = img(pages[i]); } };
@@ -199,21 +234,14 @@
     }
     $(".book-prev", root).onclick = () => turn(-1);
     $(".book-next", root).onclick = () => turn(1);
-    spreadEl.onclick = (e) => { const r = spreadEl.getBoundingClientRect(); turn(e.clientX - r.left > r.width / 2 ? 1 : -1); };
+    spreadEl.onclick = (e) => { const r = spreadEl.getBoundingClientRect(); turn(e.clientX - r.left > r.width / (slides ? 3 : 2) ? 1 : -1); };
     let x0 = null;
     spreadEl.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
     spreadEl.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
     const full = $(".book-full", root);
     full.onclick = () => { const on = root.classList.toggle("full"); full.textContent = on ? "Close" : "Full screen"; document.body.style.overflow = on ? "hidden" : ""; draw(); };
-    if (bookKeys) document.removeEventListener("keydown", bookKeys);
-    bookKeys = (e) => {
-      if (!$("#lb").hidden || !document.body.contains(root)) return;
-      const r = root.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-      if (e.key === "ArrowRight") turn(1);
-      if (e.key === "ArrowLeft") turn(-1);
-      if (e.key === "Escape" && root.classList.contains("full")) full.click();
-    };
-    document.addEventListener("keydown", bookKeys);
+    for (let i = bookKeys.length - 1; i >= 0; i--) if (!document.body.contains(bookKeys[i].root)) bookKeys.splice(i, 1);
+    bookKeys.push({ root, turn, full });
     let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => document.body.contains(root) && draw(), 120); });
     draw();
   }
@@ -236,5 +264,5 @@
     document.body.appendChild(n);
   }
 
-  if (document.getElementById("lb")) project(); else home();
+  if (document.getElementById("lb")) project(); else if (document.body.dataset.page === "archive") archivePage(); else home();
 }

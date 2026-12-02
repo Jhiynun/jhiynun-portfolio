@@ -10,7 +10,7 @@ window.SITE = {
   "welcome": "",
   "aboutLead": "Second-year Communication Design student at Parsons, minoring in Fashion Business.",
   "about": [
-    "I grew up in Incheon, Korea, and now work in New York. My mother's interest in fashion shaped how I see: I design identities, images and spaces the way a collection is built, piece by piece around one idea.",
+    "I grew up in Seoul, Korea, and now work in New York. My mother's interest in fashion shaped how I see: I design identities, images and spaces the way a collection is built, piece by piece around one idea.",
     "I'm looking for Summer 2027 internships in New York and Europe, in branding, editorial and fashion communication."
   ],
   "facts": [
@@ -216,7 +216,7 @@ window.PROJECTS = [
     "category": "Nail art & photography",
     "role": "Nail design, styling, photography, layout",
     "context": "Personal practice · @buffdayo",
-    "cover": "nail-chrome-01.jpg",
+    "cover": "nail-ig-04.jpg",
     "hidden": false,
     "major": true,
     "intro": [],
@@ -228,120 +228,155 @@ window.PROJECTS = [
     ],
     "photos": [
       {
-        "file": "nail-chrome-01.jpg",
-        "title": "Chrome",
-        "details": "Gel, chrome powder, glitter",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-03.jpg",
-        "title": "Chrome",
+        "file": "nail-ig-03.jpg",
+        "title": "Beauty is pain",
         "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-08.jpg",
-        "title": "Chrome, detail",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-12.jpg",
-        "title": "Chrome with lilac case",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-06.jpg",
-        "title": "Chrome with lilac case",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-13.jpg",
-        "title": "Chrome with lilac case",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-09.jpg",
-        "title": "Chrome, detail",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-02.jpg",
-        "title": "Chrome",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "nail-chrome-10.jpg",
-        "title": "Chrome",
-        "details": "",
-        "note": "",
-        "whole": false
-      },
-      {
-        "file": "lemon-1.jpg",
-        "title": "Lemon, Limón, Limone, Citron",
-        "details": "Layout",
         "note": "",
         "whole": true
       },
       {
-        "file": "lemon-2.jpg",
-        "title": "Lemon, frame 2",
-        "details": "Layout",
+        "file": "nail-ig-02.jpg",
+        "title": "Pink chrome",
+        "details": "",
         "note": "",
         "whole": true
       },
       {
-        "file": "lemon-3.jpg",
-        "title": "Lemon, frame 3",
-        "details": "Layout",
+        "file": "nail-ig-04.jpg",
+        "title": "Pink chrome",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-05.jpg",
+        "title": "Pink chrome, detail",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-06.jpg",
+        "title": "Pink chrome",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-07.jpg",
+        "title": "Pink chrome",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-08.jpg",
+        "title": "Pink chrome",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-09.jpg",
+        "title": "Pink chrome",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-01.jpg",
+        "title": "Red & grey",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-20.jpg",
+        "title": "Red & grey",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-19.jpg",
+        "title": "Red & grey",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-18.jpg",
+        "title": "Red & grey",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-v-cateye.mp4",
+        "title": "Pink cat eye",
+        "details": "",
         "note": "",
         "whole": true
       },
       {
-        "file": "nail-lemon-03.jpg",
-        "title": "Lemon",
+        "file": "nail-ig-16.jpg",
+        "title": "Pink cat eye",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "nail-lemon-04.jpg",
-        "title": "Lemon",
+        "file": "nail-ig-17.jpg",
+        "title": "Pink cat eye",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "nail-lemon-01.jpg",
-        "title": "Lemon",
+        "file": "nail-ig-10.jpg",
+        "title": "Ice blue",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "nail-clover-02.jpg",
-        "title": "Clover",
-        "details": "Painted on my own nails",
+        "file": "nail-v-ice.mp4",
+        "title": "Ice blue",
+        "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "nail-clover-01.jpg",
-        "title": "Clover, the set",
+        "file": "nail-ig-13.jpg",
+        "title": "Ice blue",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-15.jpg",
+        "title": "Ice blue",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-11.jpg",
+        "title": "Black & white",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-12.jpg",
+        "title": "Black & white",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nail-ig-14.jpg",
+        "title": "Black & white",
         "details": "",
         "note": "",
         "whole": false
@@ -355,14 +390,21 @@ window.PROJECTS = [
     "category": "Trend forecast & season book",
     "role": "Brand direction, trend forecasting, editorial layout",
     "context": "Fashion Trend Analysis, Parsons",
-    "cover": "etro-cover.jpg",
+    "cover": "etro-cover-book.jpg",
     "hidden": false,
     "intro": [
-      "An AI project. I took on the role of ETRO's brand director, forecast the Fall 2027 season, and turned the forecast into a 40-page editorial season book. The model photographs are AI-generated.",
+      "An AI project. I took on the role of ETRO's brand director, forecast the Fall 2027 season, and presented it as a 20-slide trend forecast. I then turned the forecast into a 40-page editorial season book. The model photographs are AI-generated.",
       "The season is built around one idea, the archive, worn now, and told through four stories, each with its own mood board, fabric swatches and colour palette: Heirloom Paisley, Velvet Nomad, Midnight Brocade and Pegaso Trail."
     ],
     "links": [],
     "photos": [
+      {
+        "file": "etro-cover-book.jpg",
+        "title": "Cover",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
       {
         "file": "etro-02.jpg",
         "title": "Opening spread and the wardrobe",
@@ -515,6 +557,32 @@ window.PROJECTS = [
       ],
       "label": "Read the season book",
       "ratio": 0.6467
+    },
+    "deck": {
+      "pages": [
+        "deck/etro-deck-01.jpg",
+        "deck/etro-deck-02.jpg",
+        "deck/etro-deck-03.jpg",
+        "deck/etro-deck-04.jpg",
+        "deck/etro-deck-05.jpg",
+        "deck/etro-deck-06.jpg",
+        "deck/etro-deck-07.jpg",
+        "deck/etro-deck-08.jpg",
+        "deck/etro-deck-09.jpg",
+        "deck/etro-deck-10.jpg",
+        "deck/etro-deck-11.jpg",
+        "deck/etro-deck-12.jpg",
+        "deck/etro-deck-13.jpg",
+        "deck/etro-deck-14.jpg",
+        "deck/etro-deck-15.jpg",
+        "deck/etro-deck-16.jpg",
+        "deck/etro-deck-17.jpg",
+        "deck/etro-deck-18.jpg",
+        "deck/etro-deck-19.jpg",
+        "deck/etro-deck-20.jpg"
+      ],
+      "label": "Trend forecast presentation",
+      "ratio": 1.7778
     }
   },
   {
@@ -524,111 +592,159 @@ window.PROJECTS = [
     "category": "Book design",
     "role": "Writing, typesetting, InDesign, print and binding",
     "context": "Typography, Parsons",
-    "cover": "man-cover.jpg",
+    "cover": "man-thumb.jpg",
     "hidden": false,
     "intro": [
       "A small book about the manicule, the pointing hand ☞ that readers have drawn in the margins since the Middle Ages. It follows the sign from the Domesday Book to printers' type, wanted posters, the computer cursor, Unicode and emoji.",
-      "The book is printed French-fold and bound by hand. A manicule is printed on the fore-edge, so the hand appears only when the pages are fanned."
+      "The book is printed French-fold. The outside of each sheet carries the text, and the inside of the fold carries a year and a red hand, from 1086 to 2026, so the manicule's history runs through the book alongside the reading."
     ],
     "links": [],
     "photos": [
       {
-        "file": "man-cover.jpg",
-        "title": "Spread",
-        "details": "A manicule from the Cincinnati Type Foundry specimen; Whitman's butterfly",
+        "file": "man-thumb.jpg",
+        "title": "Final",
+        "details": "All print sheets, text outside and hands inside the fold",
         "note": "",
         "whole": true
       },
       {
-        "file": "man-fore-edge.jpg",
-        "title": "Fore-edge",
-        "details": "French-fold binding",
-        "note": "The manicule shows up on the edge of the pages.",
-        "whole": false
-      },
-      {
-        "file": "man-01.jpg",
-        "title": "Cover spread",
-        "details": "",
-        "note": "",
-        "whole": true
-      },
-      {
-        "file": "man-02.jpg",
-        "title": "Title and glyph list",
-        "details": "",
-        "note": "",
-        "whole": true
-      },
-      {
-        "file": "man-19.jpg",
-        "title": "Unicode",
-        "details": "",
-        "note": "",
-        "whole": true
-      },
-      {
-        "file": "man-23.jpg",
-        "title": "Notes and list of images",
-        "details": "",
+        "file": "man-cover-final.jpg",
+        "title": "Final",
+        "details": "Contents, and the 1086 hand inside the fold",
         "note": "",
         "whole": true
       }
     ],
     "major": true,
-    "book": {
+    "process": [
+      {
+        "file": "man-proc-0a.jpg",
+        "title": "Ideation",
+        "details": "Editorial layout references",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-0b.jpg",
+        "title": "Ideation",
+        "details": "Manicules collected from 1086 to 2022",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-1a.jpg",
+        "title": "Version 1",
+        "details": "French fold inside, one era per sheet",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-1b.jpg",
+        "title": "Version 1",
+        "details": "Fold simulation",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-2a.jpg",
+        "title": "Version 2",
+        "details": "Darker, heavier images",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-2b.jpg",
+        "title": "Version 2",
+        "details": "Half-size fold simulation",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-3a.jpg",
+        "title": "Version 3",
+        "details": "One hand per sheet, by year",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-3b.jpg",
+        "title": "Version 3",
+        "details": "Book pages as they read, images showing through the paper",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-4a.jpg",
+        "title": "Version 4",
+        "details": "Die-cut windows and pop-up hands",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "man-proc-4b.jpg",
+        "title": "Version 4",
+        "details": "Pop-up hands, cut sheets",
+        "note": "",
+        "whole": false
+      }
+    ],
+    "deck": {
       "pages": [
-        "book/book-man-01.jpg",
-        "book/book-man-02.jpg",
-        "book/book-man-03.jpg",
-        "book/book-man-04.jpg",
-        "book/book-man-05.jpg",
-        "book/book-man-06.jpg",
-        "book/book-man-07.jpg",
-        "book/book-man-08.jpg",
-        "book/book-man-09.jpg",
-        "book/book-man-10.jpg",
-        "book/book-man-11.jpg",
-        "book/book-man-12.jpg",
-        "book/book-man-13.jpg",
-        "book/book-man-14.jpg",
-        "book/book-man-15.jpg",
-        "book/book-man-16.jpg",
-        "book/book-man-17.jpg",
-        "book/book-man-18.jpg",
-        "book/book-man-19.jpg",
-        "book/book-man-20.jpg",
-        "book/book-man-21.jpg",
-        "book/book-man-22.jpg",
-        "book/book-man-23.jpg",
-        "book/book-man-24.jpg",
-        "book/book-man-25.jpg",
-        "book/book-man-26.jpg",
-        "book/book-man-27.jpg",
-        "book/book-man-28.jpg",
-        "book/book-man-29.jpg",
-        "book/book-man-30.jpg",
-        "book/book-man-31.jpg",
-        "book/book-man-32.jpg",
-        "book/book-man-33.jpg",
-        "book/book-man-34.jpg",
-        "book/book-man-35.jpg",
-        "book/book-man-36.jpg",
-        "book/book-man-37.jpg",
-        "book/book-man-38.jpg",
-        "book/book-man-39.jpg",
-        "book/book-man-40.jpg",
-        "book/book-man-41.jpg",
-        "book/book-man-42.jpg",
-        "book/book-man-43.jpg",
-        "book/book-man-44.jpg",
-        "book/book-man-45.jpg",
-        "book/book-man-46.jpg",
-        "book/book-man-47.jpg",
-        "book/book-man-48.jpg"
+        "book/man-v6-01.jpg",
+        "book/man-v6-02.jpg",
+        "book/man-v6-03.jpg",
+        "book/man-v6-04.jpg",
+        "book/man-v6-05.jpg",
+        "book/man-v6-06.jpg",
+        "book/man-v6-07.jpg",
+        "book/man-v6-08.jpg",
+        "book/man-v6-09.jpg",
+        "book/man-v6-10.jpg",
+        "book/man-v6-11.jpg",
+        "book/man-v6-12.jpg",
+        "book/man-v6-13.jpg",
+        "book/man-v6-14.jpg",
+        "book/man-v6-15.jpg",
+        "book/man-v6-16.jpg",
+        "book/man-v6-17.jpg",
+        "book/man-v6-18.jpg",
+        "book/man-v6-19.jpg",
+        "book/man-v6-20.jpg",
+        "book/man-v6-21.jpg",
+        "book/man-v6-22.jpg",
+        "book/man-v6-23.jpg",
+        "book/man-v6-24.jpg",
+        "book/man-v6-25.jpg",
+        "book/man-v6-26.jpg",
+        "book/man-v6-27.jpg",
+        "book/man-v6-28.jpg",
+        "book/man-v6-29.jpg",
+        "book/man-v6-30.jpg",
+        "book/man-v6-31.jpg",
+        "book/man-v6-32.jpg",
+        "book/man-v6-33.jpg",
+        "book/man-v6-34.jpg",
+        "book/man-v6-35.jpg",
+        "book/man-v6-36.jpg",
+        "book/man-v6-37.jpg",
+        "book/man-v6-38.jpg",
+        "book/man-v6-39.jpg",
+        "book/man-v6-40.jpg",
+        "book/man-v6-41.jpg",
+        "book/man-v6-42.jpg",
+        "book/man-v6-43.jpg",
+        "book/man-v6-44.jpg",
+        "book/man-v6-45.jpg",
+        "book/man-v6-46.jpg",
+        "book/man-v6-47.jpg",
+        "book/man-v6-48.jpg",
+        "book/man-v6-49.jpg",
+        "book/man-v6-50.jpg",
+        "book/man-v6-51.jpg",
+        "book/man-v6-52.jpg"
       ],
-      "label": "Read the book",
-      "ratio": 0.6782
+      "label": "Final print sheets",
+      "ratio": 1.2939
     }
   },
   {
@@ -680,37 +796,81 @@ window.PROJECTS = [
     "category": "Typographic posters",
     "role": "Typography, layout",
     "context": "Typography, Parsons",
-    "cover": "x-slap4-1.jpg",
+    "cover": "slap-final.jpg",
     "intro": [
-      "A typographic poster built from the 1912 Russian Futurist manifesto A Slap in the Face of Public Taste. In the final poster the title breaks apart across the page, set loud in red and black, and the manifesto's demands are scattered around it as if pushed off the grid.",
-      "Before it, three process studies: the same layout in extreme red and extreme mint, and a version that sets the four demands as loud as a headline."
+      "A typographic poster built from the 1912 Russian Futurist manifesto A Slap in the Face of Public Taste. In the final poster the four demands are set as loud as the title in tightly condensed red capitals, each with its explanation running right underneath, and the opening text sits in four columns below the title.",
+      "I started with three directions at critique and was pushed to make it more extreme. Idea development took the full-bleed text block into extreme mint and red, and a side development broke the grid apart. The pre-final brought everything back into one strong hierarchy, and the final tightened the type and spacing further."
     ],
     "photos": [
       {
-        "file": "x-slap4-1.jpg",
+        "file": "slap-final.jpg",
         "title": "Final poster",
         "details": "",
         "note": "",
         "whole": true
-      },
+      }
+    ],
+    "process": [
       {
-        "file": "x-slap2-1.jpg",
-        "title": "Process, extreme red",
-        "details": "",
+        "file": "slap-r1-4.jpg",
+        "title": "First round",
+        "details": "Three first directions at critique",
         "note": "",
         "whole": false
+      },
+      {
+        "file": "slap-r1-1.jpg",
+        "title": "First round",
+        "details": "Red grid, with notes on kerning",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "slap-r1-2.jpg",
+        "title": "First round",
+        "details": "Blue layered type",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "slap-r1-3.jpg",
+        "title": "First round",
+        "details": "Mint text block: 'Can you make this more extreme?'",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "slap-r1-5.jpg",
+        "title": "First round",
+        "details": "Critique wall",
+        "note": "",
+        "whole": true
       },
       {
         "file": "x-slap1-1.jpg",
-        "title": "Process, extreme mint",
-        "details": "",
+        "title": "Idea development",
+        "details": "Extreme mint",
         "note": "",
         "whole": false
       },
       {
+        "file": "x-slap2-1.jpg",
+        "title": "Idea development",
+        "details": "Extreme red",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "x-slap4-1.jpg",
+        "title": "Side development",
+        "details": "Breaking the grid apart",
+        "note": "",
+        "whole": true
+      },
+      {
         "file": "x-slap3-1.jpg",
-        "title": "Process, the four demands",
-        "details": "",
+        "title": "Pre-final",
+        "details": "The four demands as headlines, before the final refinement",
         "note": "",
         "whole": true
       }
@@ -772,47 +932,76 @@ window.PROJECTS = [
     "id": "no-thanks-i-use-ai",
     "title": "No Thanks, I Use AI",
     "date": "2026-09",
-    "category": "Type on merchandise",
-    "role": "Typography, mockups",
-    "context": "",
-    "cover": "merch-03.jpg",
+    "category": "Tote bags",
+    "role": "Typography, production",
+    "context": "Mantra Merch, Parsons",
+    "cover": "nt-1.jpg",
     "hidden": false,
     "intro": [
-      "One phrase, set two ways: as a repeating typewriter pattern and as a decorative script stack, then tested on a T-shirt, a hoodie and mugs."
+      "A mantra turned into merch: NO THANKS I USE AI, set in a swashed display serif and printed in white on foldable nylon tote bags in black, green and grey.",
+      "Made for the Mantra Merch project, where each of us picked a line to live by and produced it as a real object for critique."
     ],
     "links": [],
     "photos": [
       {
-        "file": "merch-01.jpg",
-        "title": "Repetition, T-shirt",
+        "file": "nt-1.jpg",
+        "title": "Three colorways: black, green, grey",
+        "details": "",
+        "note": "",
+        "whole": true
+      },
+      {
+        "file": "nt-2.jpg",
+        "title": "Detail",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "merch-02.jpg",
-        "title": "Repetition, mug",
+        "file": "nt-4.jpg",
+        "title": "At critique",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "merch-03.jpg",
-        "title": "Decorative, hoodie",
+        "file": "nt-3.jpg",
+        "title": "Final pieces on the table",
+        "details": "",
+        "note": "",
+        "whole": true
+      },
+      {
+        "file": "nt-5.jpg",
+        "title": "Mantra Merch critique",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "merch-04.jpg",
-        "title": "Decorative, mug",
+        "file": "nt-6.jpg",
+        "title": "From above",
         "details": "",
         "note": "",
         "whole": false
       },
       {
-        "file": "merch-05.jpg",
-        "title": "Decorative, mug in use",
+        "file": "nt-7.jpg",
+        "title": "The class's mantra merch",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nt-8.jpg",
+        "title": "The class's mantra merch",
+        "details": "",
+        "note": "",
+        "whole": false
+      },
+      {
+        "file": "nt-9.jpg",
+        "title": "The class's mantra merch",
         "details": "",
         "note": "",
         "whole": false
